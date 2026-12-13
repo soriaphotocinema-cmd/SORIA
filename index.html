@@ -280,18 +280,76 @@
       transform: translateX(4px);
     }
 
-    /* Foto sampul sementara (ganti dengan file .webp lokal Anda di folder /assets) */
-    .bg-wedding {
-      background-image: url('wedding.webp');
-    }
+    /* Wadah Slider di dalam Kartu */
+.card-slider {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+}
 
-    .bg-selfphoto {
-      background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80');
-    }
+.card-slider img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s ease-in-out, transform 6s ease-out;
+    transform: scale(1);
+}
 
-    .bg-grad {
-      background-image: url('https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&w=900&q=80');
-    }
+/* Gambar yang sedang tampil */
+.card-slider img.active {
+    opacity: 1;
+    transform: scale(1.05); /* Efek zoom perlahan (Ken Burns) */
+}
+
+/* Lapisan gelap gradasi agar tulisan tetap terbaca jelas */
+.card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.25) 60%, rgba(0,0,0,0.1) 100%);
+    z-index: 1;
+}
+
+/* Indikator titik (dots) di pojok kanan atas kartu */
+.slider-dots {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 3;
+    display: flex;
+    gap: 6px;
+}
+
+.slider-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.slider-dot.active {
+    background: #ffffff;
+    width: 18px;
+    border-radius: 4px;
+}
+
+<!-- Contoh di dalam Kartu 1: Soria Photocinema (Wedding) -->
+<div class="card-slider" data-interval="3500">
+    <img src="wedding-1.webp" class="active" alt="Wedding 1">
+    <img src="wedding-2.webp" alt="Wedding 2">
+    <img src="wedding-3.webp" alt="Wedding 3">
+    <img src="wedding-4.webp" alt="Wedding 4">
+    <img src="wedding-5.webp" alt="Wedding 5">
+    <img src="wedding-6.webp" alt="Wedding 6">
+    <img src="wedding-7.webp" alt="Wedding 7">
+</div>
+<div class="card-overlay"></div>
+<div class="slider-dots"></div>
 
     footer {
       border-top: 1px solid var(--border-light);
