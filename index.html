@@ -501,5 +501,67 @@
     </div>
   </footer>
 
+<script>
+document.querySelectorAll('.card-slider').forEach(slider => {
+    const slides = slider.querySelectorAll('img');
+    const card = slider.parentElement;
+    const dotsContainer = card.querySelector('.slider-dots');
+    const intervalTime = parseInt(slider.dataset.interval) || 3500;
+    let currentIndex = 0;
+    let slideTimer;
+
+    if (slides.length <= 1) return;
+
+    // Buat indikator titik otomatis sesuai jumlah foto
+    slides.forEach((_, idx) => {
+        const dot = document.createElement('span');
+        dot.className = 'slider-dot' + (idx === 0 ? ' active' : '');
+        dot.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            goToSlide(idx);
+            resetTimer();
+        });
+        dotsContainer.appendChild(dot);
+    });
+
+    const dots = dotsContainer.querySelectorAll('.slider-dot');
+
+    function goToSlide(index) {
+        slides[currentIndex].classList.remove('active');
+        dots[currentIndex].classList.remove('active');
+        currentIndex = (index + slides.length) % slides.length;
+        slides[currentIndex].classList.add('active');
+        dots[currentIndex].classList.add('active');
+    }
+
+    function nextSlide() {
+        goToSlide(currentIndex + 1);
+    }
+
+    function resetTimer() {
+        clearInterval(slideTimer);
+        slideTimer = setInterval(nextSlide, intervalTime);
+    }
+
+    // Dukungan geser jari (swipe) di HP
+    let touchStartX = 0;
+    card.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    card.addEventListener('touchend', e => {
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 40) {
+            goToSlide(diff > 0 ? currentIndex + 1 : currentIndex - 1);
+            resetTimer();
+        }
+    }, { passive: true });
+
+    // Jalankan auto-slide
+    slideTimer = setInterval(nextSlide, intervalTime);
+});
+</script>
+
 </body>
 </html>
