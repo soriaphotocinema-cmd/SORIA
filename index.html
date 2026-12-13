@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soria Studio — Wedding, Self-Photo & Graduation Photography Yogyakarta</title>
+  <meta name="description" content="Portal resmi Soria Studio Yogyakarta. Layanan dokumentasi Wedding & Pre-Wedding (Soria Photocinema), Self-Photo Studio, dan Foto Wisuda (SORIA.GRAD)." />
+  
+  <!-- Google Fonts: Cormorant Garamond (Editorial) & Plus Jakarta Sans (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-primary: #FAF8F5;
+      --bg-secondary: #F2EDE6;
+      --text-primary: #1F1D1A;
+      --text-muted: #6B655E;
+      --accent-warm: #8C6D53;
+      --accent-dark: #2C2621;
+      --border-light: #E5DDD3;
+      --card-radius: 18px;
+      --transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header / Top Navigation */
+    header {
+      width: 100%;
+      padding: 1.25rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-light);
+      background-color: rgba(250, 248, 245, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn-outline {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding: 0.55rem 1.1rem;
+      border: 1px solid var(--border-light);
+      border-radius: 99px;
+      background-color: #FFFFFF;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-warm);
+      background-color: var(--bg-secondary);
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 2.75rem 5% 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Hero Intro */
+    .intro {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 2.75rem;
+    }
+
+    .intro-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-warm);
+      background-color: var(--bg-secondary);
+      padding: 0.35rem 0.9rem;
+      border-radius: 99px;
+      margin-bottom: 0.9rem;
+    }
+
+    .intro h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 0.85rem;
+    }
+
+    .intro p {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+
+    /* 3-Division Portal Grid */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 490px;
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      text-decoration: none;
+      color: #FFFFFF;
+      background-color: var(--accent-dark);
+      box-shadow: 0 12px 30px rgba(31, 29, 26, 0.08);
+      transition: var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 44px rgba(31, 29, 26, 0.16);
+    }
+
+    /* Background Image Layer */
+    .card-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1;
+    }
+
+    .service-card:hover .card-bg {
+      transform: scale(1.06);
+    }
+
+    /* Gradient Overlay for Readability */
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(20, 18, 15, 0.92) 0%,
+        rgba(20, 18, 15, 0.55) 48%,
+        rgba(20, 18, 15, 0.15) 100%
+      );
+      z-index: 2;
+      transition: var(--transition);
+    }
+
+    .service-card:hover .card-overlay {
+      background: linear-gradient(
+        to top,
+        rgba(20, 18, 15, 0.96) 0%,
+        rgba(20, 18, 15, 0.62) 55%,
+        rgba(20, 18, 15, 0.2) 100%
+      );
+    }
+
+    /* Top Tag inside Card */
+    .card-tag {
+      position: absolute;
+      top: 1.25rem;
+      left: 1.25rem;
+      z-index: 3;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.38rem 0.85rem;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+    }
+
+    /* Card Content */
+    .card-content {
+      position: relative;
+      z-index: 3;
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.84);
+      line-height: 1.55;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0.8rem 1.15rem;
+      border-radius: 12px;
+      background-color: #FAF8F5;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .service-card:hover .card-cta {
+      background-color: #FFFFFF;
+      padding-left: 1.35rem;
+    }
+
+    .arrow {
+      font-size: 1.1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    /* Placeholder Images (Ganti URL di bawah dengan foto terbaik Soria Studio) */
+    .bg-wedding {
+      background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80');
+    }
+
+    .bg-selfphoto {
+      background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80');
+    }
+
+    .bg-grad {
+      background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80');
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-light);
+      padding: 1.75rem 5%;
+      background-color: var(--bg-secondary);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer-links a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-warm);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .portal-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .service-card {
+        min-height: 360px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 1rem 4%;
+      }
+
+      .brand-name {
+        font-size: 1.35rem;
+      }
+
+      .btn-outline span.hide-mobile {
+        display: none;
+      }
+
+      main {
+        padding: 2rem 4% 2.5rem;
+      }
+
+      .intro {
+        margin-bottom: 2rem;
+      }
+
+      .service-card {
+        min-height: 340px;
+      }
+
+      .card-content {
+        padding: 1.4rem;
+      }
+
+      .card-title {
+        font-size: 1.7rem;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="brand" style="text-decoration: none;">
+      <span class="brand-name">Soria Studio</span>
+      <span class="brand-sub">Yogyakarta • Est. Studio & Visual</span>
+    </a>
+
+    <div class="header-actions">
+      <!-- Link ke Web Galeri Soria (Google Apps Script / Vercel) -->
+      <a href="#galeri-klien" class="btn-outline" title="Akses Pemilihan Foto Klien">
+        <span>Galeri Klien</span>
+      </a>
+      <!-- Link WhatsApp Admin -->
+      <a href="https://wa.me/6281234567890?text=Halo%20Soria%20Studio,%20saya%20ingin%20bertanya%20tentang%20layanan%20foto." target="_blank" rel="noopener" class="btn-outline">
+        <span>WhatsApp</span> <span class="hide-mobile">Admin</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Portal Content -->
+  <main>
+    <section class="intro">
+      <span class="intro-badge">Pilih Layanan Dokumentasi Anda</span>
+      <h1>Abadikan Setiap Momen Berharga dengan Sentuhan Hangat</h1>
+      <p>Satu rumah kreatif di Yogyakarta untuk dokumentasi pernikahan intim, sesi foto mandiri di studio, hingga perayaan kelulusan Anda.</p>
+    </section>
+
+    <section class="portal-grid" aria-label="Kategori Layanan Soria Studio">
+      
+      <!-- 1. Soria Photocinema (Wedding & Pre-Wedding) -->
+      <a href="/wedding.html" class="service-card">
+        <div class="card-bg bg-wedding"></div>
+        <div class="card-overlay"></div>
+        <span class="card-tag">Wedding & Pre-Wedding</span>
+        
+        <div class="card-content">
+          <h2 class="card-title">Soria Photocinema</h2>
+          <p class="card-desc">Dokumentasi foto & sinematografi pernikahan, lamaran, dan pre-wedding dengan tone hangat yang timeless.</p>
+          <div class="card-highlights">
+            <span class="pill">Wedding</span>
+            <span class="pill">Pre-Wedding</span>
+            <span class="pill">Lamaran</span>
+          </div>
+          <div class="card-cta">
+            <span>Lihat Portofolio & Pricelist</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 2. Soria Studio Self Photo -->
+      <a href="/self-photo.html" class="service-card">
+        <div class="card-bg bg-selfphoto"></div>
+        <div class="card-overlay"></div>
+        <span class="card-tag">Indoor Studio • 10.00–22.00</span>
+        
+        <div class="card-content">
+          <h2 class="card-title">Soria Studio Self Photo</h2>
+          <p class="card-desc">Ruang foto privat dengan pencahayaan studio profesional, remote shutter mandiri, dan cetak foto instan.</p>
+          <div class="card-highlights">
+            <span class="pill">Self-Photo</span>
+            <span class="pill">Pas Foto Kilat</span>
+            <span class="pill">Cetak Instan</span>
+          </div>
+          <div class="card-cta">
+            <span>Cek Jadwal & Booking Sesi</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 3. SORIA.GRAD (Wisuda) -->
+      <a href="/wisuda.html" class="service-card">
+        <div class="card-bg bg-grad"></div>
+        <div class="card-overlay"></div>
+        <span class="card-tag">Graduation Documentation</span>
+        
+        <div class="card-content">
+          <h2 class="card-title">SORIA.GRAD</h2>
+          <p class="card-desc">Sesi foto wisuda personal, pasangan, sahabat, maupun keluarga besar di area kampus Yogyakarta atau indoor studio.</p>
+          <div class="card-highlights">
+            <span class="pill">Personal</span>
+            <span class="pill">Bestie Group</span>
+            <span class="pill">Family Session</span>
+          </div>
+          <div class="card-cta">
+            <span>Pilih Paket Wisuda</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+        </div>
+      </a>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>Soria Studio</strong> — Sorosutan, Umbulharjo, Kota Yogyakarta • Buka Setiap Hari 10.00 – 22.00 WIB
+      </div>
+      <div class="footer-links">
+        <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://maps.google.com" target="_blank" rel="noopener">Google Maps</a>
+        <a href="#galeri-klien">Portal Pilih Foto</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
