@@ -1,143 +1,490 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Soria Photocinema — Wedding & Pre-Wedding Yogyakarta</title>
-  <meta name="description" content="Jasa dokumentasi foto dan sinematografi pernikahan, lamaran, dan pre-wedding di Yogyakarta dengan sentuhan warna hangat dan abadi.">
-  <link rel="stylesheet" href="/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soria Photocinema — Galeri Wedding, Pre-Wedding & Lamaran</title>
+  <meta name="description" content="Galeri dokumentasi foto pernikahan, lamaran, dan pre-wedding oleh Soria Photocinema Yogyakarta." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-cream: #FAF8F5;
+      --bg-sand: #F2ECE4;
+      --bg-card: #FFFFFF;
+      --text-dark: #1F1D1A;
+      --text-muted: #6B655E;
+      --accent-warm: #8C6D53;
+      --accent-hover: #735740;
+      --border-soft: #E5DDD3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 1rem 5%;
+    }
+
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      color: var(--text-dark);
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-warm);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .btn-back {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 99px;
+      background: var(--bg-card);
+      transition: all 0.25s ease;
+    }
+
+    .btn-back:hover {
+      border-color: var(--accent-warm);
+      color: var(--text-dark);
+    }
+
+    .btn-wa-nav {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      padding: 0.52rem 1.1rem;
+      border-radius: 99px;
+      background: var(--accent-warm);
+      transition: all 0.25s ease;
+    }
+
+    .btn-wa-nav:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Header Galeri */
+    .gallery-header {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3rem 5% 1.75rem;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-warm);
+      background: var(--bg-sand);
+      padding: 0.35rem 0.9rem;
+      border-radius: 99px;
+      margin-bottom: 0.85rem;
+    }
+
+    .gallery-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .gallery-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0 5% 2rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.5rem 1.15rem;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-warm);
+      color: var(--text-dark);
+    }
+
+    .filter-btn.active {
+      background: var(--text-dark);
+      color: #FFFFFF;
+      border-color: var(--text-dark);
+    }
+
+    /* Masonry Gallery Layout */
+    .gallery-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 5% 4rem;
+    }
+
+    .masonry-grid {
+      columns: 3 300px;
+      column-gap: 1.25rem;
+    }
+
+    .photo-card {
+      break-inside: avoid;
+      margin-bottom: 1.25rem;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      background: var(--bg-sand);
+      cursor: zoom-in;
+      box-shadow: 0 8px 24px rgba(31, 29, 26, 0.06);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .photo-card.hidden {
+      display: none;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 34px rgba(31, 29, 26, 0.14);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.03);
+    }
+
+    .photo-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 1.5rem 1rem 0.9rem;
+      background: linear-gradient(to top, rgba(20, 18, 15, 0.78), transparent);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .photo-card:hover .photo-caption {
+      opacity: 1;
+    }
+
+    /* CTA Bawah Minimalis */
+    .cta-box {
+      max-width: 1320px;
+      margin: 0 auto 3.5rem;
+      padding: 0 5%;
+    }
+
+    .cta-inner {
+      background: var(--bg-sand);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .cta-inner h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      margin-bottom: 0.5rem;
+    }
+
+    .cta-inner p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      max-width: 540px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .btn-cta-large {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-warm);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.85rem 1.85rem;
+      border-radius: 99px;
+      transition: background 0.25s ease;
+    }
+
+    .btn-cta-large:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(18, 16, 14, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 10px;
+      object-fit: contain;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: #FFFFFF;
+      font-size: 1.5rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 1.75rem 5%;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .hide-mobile { display: none; }
+      .masonry-grid { columns: 2 140px; column-gap: 0.75rem; }
+      .photo-card { margin-bottom: 0.75rem; border-radius: 10px; }
+    }
+  </style>
 </head>
 <body>
 
   <!-- Navbar -->
   <header class="navbar">
-    <div class="container nav-inner">
-      <div>
-        <a href="/photocinema/" class="brand-title">SORIA PHOTOCINEMA</a>
+    <div class="nav-inner">
+      <a href="/photocinema/" class="brand">
+        <span class="brand-title">Soria Photocinema</span>
         <span class="brand-sub">Wedding & Pre-Wedding</span>
+      </a>
+      <div class="nav-actions">
+        <a href="/" class="btn-back">← <span class="hide-mobile">Semua</span> Layanan</a>
+        <a href="https://wa.me/6289529117442?text=Halo%20Soria%20Photocinema,%20saya%20ingin%20tanya%20pricelist%20Wedding%20/%20Pre-Wedding." target="_blank" rel="noopener" class="btn-wa-nav">Tanya Pricelist</a>
       </div>
-      <a href="/" class="btn-back">← Semua Layanan</a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <main>
-    <section class="container hero">
-      <div>
-        <span class="badge">Yogyakarta & Sekitarnya • Wedding & Pre-Wedding</span>
-        <h1>Merekam Cerita Cinta dengan Hangat, Jujur, dan Abadi.</h1>
-        <p>Dari momen intim lamaran, sesi pre-wedding estetik, hingga hari sakral pernikahan—kami merangkai setiap detail emosi ke dalam karya visual yang tak lekang oleh waktu.</p>
-        <div class="cta-group">
-          <a href="#paket-wedding" class="btn btn-primary">Lihat Paket Dokumentasi</a>
-          <a href="https://wa.me/6289529117442?text=Halo%20Soria%20Photocinema,%20saya%20ingin%20konsultasi%20pricelist%20Wedding%20/%20Pre-Wedding" target="_blank" rel="noopener" class="btn btn-outline">Konsultasi via WA</a>
-        </div>
+  <!-- Judul Galeri -->
+  <section class="gallery-header">
+    <span class="eyebrow">Selected Works • Yogyakarta</span>
+    <h1>Stories Told in Warm Light</h1>
+    <p>Kumpulan momen sakral pernikahan, lamaran, dan sesi pre-wedding yang kami abadikan dengan pendekatan jujur dan abadi.</p>
+  </section>
+
+  <!-- Filter Kategori -->
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">Semua Karya</button>
+    <button class="filter-btn" data-filter="wedding">Wedding</button>
+    <button class="filter-btn" data-filter="prewedding">Pre-Wedding</button>
+    <button class="filter-btn" data-filter="engagement">Lamaran</button>
+  </div>
+
+  <!-- Grid Galeri -->
+  <main class="gallery-wrap">
+    <div class="masonry-grid">
+      <!-- Ubah data-category sesuai kategori masing-masing foto Anda -->
+      <div class="photo-card" data-category="wedding">
+        <img src="/wedding-1.webp" alt="Wedding Documentation 1" loading="lazy">
+        <div class="photo-caption">Wedding Day • Yogyakarta</div>
       </div>
-      <div class="hero-image-wrap">
-        <img src="/wedding-1.webp" alt="Soria Photocinema Wedding Yogyakarta">
+
+      <div class="photo-card" data-category="prewedding">
+        <img src="/wedding-2.webp" alt="Pre-Wedding Session 2" loading="lazy">
+        <div class="photo-caption">Pre-Wedding Session</div>
       </div>
-    </section>
 
-    <!-- Portofolio Wedding & Pre-Wedding -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <h2>Karya Pilihan Soria Photocinema</h2>
-          <p>Sentuhan tone warna hangat yang natural untuk mengabadikan ekspresi paling tulus di hari bahagia Anda.</p>
-        </div>
-        <div class="gallery-grid">
-          <div class="gallery-item"><img src="/wedding-2.webp" alt="Dokumentasi Pernikahan 2" loading="lazy"></div>
-          <div class="gallery-item"><img src="/wedding-3.webp" alt="Dokumentasi Pre-Wedding 3" loading="lazy"></div>
-          <div class="gallery-item"><img src="/wedding-4.webp" alt="Momen Akad Nikah 4" loading="lazy"></div>
-          <div class="gallery-item"><img src="/wedding-5.webp" alt="Dokumentasi Lamaran 5" loading="lazy"></div>
-          <div class="gallery-item"><img src="/wedding-6.webp" alt="Resepsi Pernikahan 6" loading="lazy"></div>
-          <div class="gallery-item"><img src="/wedding-7.webp" alt="Portrait Pengantin 7" loading="lazy"></div>
-        </div>
+      <div class="photo-card" data-category="wedding">
+        <img src="/wedding-3.webp" alt="Wedding Documentation 3" loading="lazy">
+        <div class="photo-caption">Akad & Resepsi</div>
       </div>
-    </section>
 
-    <!-- Paket & Layanan -->
-    <section id="paket-wedding" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2>Layanan Dokumentasi</h2>
-          <p>Pilihan paket fleksibel yang dapat disesuaikan dengan rangkaian acara Anda.</p>
-        </div>
-
-        <div class="pricing-grid">
-          <!-- Paket 1: Engagement / Lamaran -->
-          <div class="price-card">
-            <div>
-              <h3>Engagement / Lamaran</h3>
-              <p style="font-size:0.85rem; color:var(--text-muted);">Dokumentasi khidmat untuk acara lamaran, tunangan, atau pengajian.</p>
-              <div class="price-amount">Mulai Rp 1.500.000</div>
-              <ul class="feature-list">
-                <li>1 Fotografer + 1 Videografer</li>
-                <li>Durasi Liputan hingga 4 Jam</li>
-                <li>Semua File Foto Asli (Google Drive)</li>
-                <li>60 Foto Pilihan Edit Tone Soria</li>
-                <li>1 Video Teaser Vertikal (Reels/TikTok)</li>
-              </ul>
-            </div>
-            <a href="https://wa.me/6289529117442?text=Halo%20Soria%20Photocinema,%20saya%20tertarik%20dengan%20paket%20Engagement%20/%20Lamaran" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;">Tanya Detail Paket</a>
-          </div>
-
-          <!-- Paket 2: Wedding Day (Featured) -->
-          <div class="price-card featured">
-            <span class="popular-tag">Best Seller</span>
-            <div>
-              <h3>Wedding Documentation</h3>
-              <p style="font-size:0.85rem; color:var(--text-muted);">Liputan lengkap rangkaian Akad Nikah dan Resepsi dalam satu hari.</p>
-              <div class="price-amount">Mulai Rp 3.500.000</div>
-              <ul class="feature-list">
-                <li>2 Fotografer + 2 Videografer</li>
-                <li>Durasi Liputan hingga 8 Jam</li>
-                <li>120+ Foto Edit Tone Soria</li>
-                <li>Video Cinematic Highlight (3–5 Menit)</li>
-                <li>Cetak Magazine Album / Frame Eksklusif</li>
-              </ul>
-            </div>
-            <a href="https://wa.me/6289529117442?text=Halo%20Soria%20Photocinema,%20saya%20ingin%20minta%20PDF%20Pricelist%20lengkap%20Wedding%20Documentation" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Minta Pricelist Lengkap</a>
-          </div>
-
-          <!-- Paket 3: Pre-Wedding Session -->
-          <div class="price-card">
-            <div>
-              <h3>Pre-Wedding Session</h3>
-              <p style="font-size:0.85rem; color:var(--text-muted);">Sesi foto konsep indoor studio maupun outdoor di destinasi estetik Jogja.</p>
-              <div class="price-amount">Mulai Rp 1.800.000</div>
-              <ul class="feature-list">
-                <li>1 Fotografer Utama + Asisten Lighting</li>
-                <li>Hingga 2 Lokasi & 2 Tema Kostum</li>
-                <li>Semua Softfile Asli via Google Drive</li>
-                <li>40 Foto Retouch & Color Grading</li>
-                <li>Gratis 2 Cetak Ukuran 16R + Frame</li>
-              </ul>
-            </div>
-            <a href="https://wa.me/6289529117442?text=Halo%20Soria%20Photocinema,%20saya%20tertarik%20dengan%20paket%20Pre-Wedding%20Session" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;">Tanya Detail Paket</a>
-          </div>
-        </div>
-
-        <!-- Info Banner -->
-        <div class="info-banner">
-          <div>
-            <h3 style="margin-bottom:6px;">Cek Ketersediaan Tanggal Acara Anda</h3>
-            <p style="font-size:0.88rem; color:var(--text-muted);">Jadwal akhir pekan dan tanggal cantik cepat terisi. Hubungi tim kami untuk konsultasi konsep, rekomendasi vendor MUA/attire, serta pengiriman katalog harga lengkap.</p>
-          </div>
-          <div style="text-align: right;">
-            <a href="https://wa.me/6289529117442?text=Halo%20Admin%20Soria%20Photocinema,%20saya%20mau%20cek%20ketersediaan%20tanggal%20acara" target="_blank" rel="noopener" class="btn btn-primary">Cek Tanggal via WA →</a>
-          </div>
-        </div>
+      <div class="photo-card" data-category="engagement">
+        <img src="/wedding-4.webp" alt="Engagement Moment 4" loading="lazy">
+        <div class="photo-caption">Intimate Engagement</div>
       </div>
-    </section>
+
+      <div class="photo-card" data-category="prewedding">
+        <img src="/wedding-5.webp" alt="Pre-Wedding Session 5" loading="lazy">
+        <div class="photo-caption">Outdoor Pre-Wedding</div>
+      </div>
+
+      <div class="photo-card" data-category="wedding">
+        <img src="/wedding-6.webp" alt="Wedding Documentation 6" loading="lazy">
+        <div class="photo-caption">Wedding Portrait</div>
+      </div>
+
+      <div class="photo-card" data-category="engagement">
+        <img src="/wedding-7.webp" alt="Engagement Moment 7" loading="lazy">
+        <div class="photo-caption">Lamaran & Seserahan</div>
+      </div>
+    </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <p><strong>SORIA PHOTOCINEMA</strong> — Bagian dari Soria Studio Yogyakarta</p>
-      <p style="margin-top:4px;">Sorosutan, Umbulharjo, Yogyakarta • Buka Setiap Hari 10.00 – 20.00 WIB</p>
+  <!-- Ajakan Konsultasi -->
+  <section class="cta-box">
+    <div class="cta-inner">
+      <h2>Tertarik Berdiskusi untuk Hari Bahagia Anda?</h2>
+      <p>Kirimkan tanggal acara dan konsep yang Anda impikan. Tim kami akan mengirimkan katalog pricelist lengkap beserta ketersediaan jadwal.</p>
+      <a href="https://wa.me/6289529117442?text=Halo%20Soria%20Photocinema,%20saya%20sudah%20melihat%20galeri%20dan%20ingin%20minta%20katalog%20pricelist%20lengkap." target="_blank" rel="noopener" class="btn-cta-large">
+        Hubungi Admin via WhatsApp →
+      </a>
     </div>
+  </section>
+
+  <!-- Lightbox Preview -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Tutup">&times;</button>
+    <img src="" alt="Preview Foto" id="lightboxImg">
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>SORIA PHOTOCINEMA</strong> — Yogyakarta • Instagram: <a href="https://instagram.com/soria.photocinema/" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">@soria.photocinema</a></p>
   </footer>
+
+  <script>
+    // Filter Kategori Galeri
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const photoCards = document.querySelectorAll('.photo-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        photoCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Lightbox Klik Foto
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    photoCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        lightboxImg.src = img.src;
+        lightbox.classList.add('open');
+      });
+    });
+
+    lightboxClose.addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+  </script>
 
 </body>
 </html>
